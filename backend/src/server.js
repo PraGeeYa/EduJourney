@@ -84,14 +84,20 @@ if (fs.existsSync(dist)) {
 
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
-connectDB()
-  .then((conn) => {
-    console.log(`✔ Connected to MongoDB database "${conn.name}"`);
-    app.listen(PORT, () => console.log(`✔ EduJourney API running on http://localhost:${PORT}`));
-  })
-  .catch((err) => {
-    console.error('✖ Could not connect to MongoDB:', err.message);
-    console.error('  Check MONGO_URI in backend/.env and that your IP is allowed in MongoDB Atlas → Network Access.');
-    process.exit(1);
-  });
+export default app;
+
+// On Vercel the app runs as a serverless function (see api/index.mjs),
+// so only start a normal server when running locally / on a VPS.
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  connectDB()
+    .then((conn) => {
+      console.log(`✔ Connected to MongoDB database "${conn.name}"`);
+      app.listen(PORT, () => console.log(`✔ EduJourney API running on http://localhost:${PORT}`));
+    })
+    .catch((err) => {
+      console.error('✖ Could not connect to MongoDB:', err.message);
+      console.error('  Check MONGO_URI in backend/.env and that your IP is allowed in MongoDB Atlas → Network Access.');
+      process.exit(1);
+    });
+}
