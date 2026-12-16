@@ -1,0 +1,18 @@
+{
+  "name": "edujourney",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EduJourney \u2013 Smart Classroom & Student Development System. One Teacher. Three Years. Every Child's Journey.",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "db:setup": "npm run db:setup --prefix backend",
+    "db:demo": "npm run db:demo --prefix backend",
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix frontend",
+    "start": "npm start --prefix backend",
+    "db:reset": "npm run db:reset --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

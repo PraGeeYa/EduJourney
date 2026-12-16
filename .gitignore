@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets – NEVER upload these (database password, keys)
+.env
+.env.*
+!.env.example
+
+# Student photos and files (private children's data)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Backups downloaded from the app (contain student data)
+edujourney-backup-*.json
+
+# Old files waiting to be deleted (one archive contains the .env file)
+_to_delete/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
