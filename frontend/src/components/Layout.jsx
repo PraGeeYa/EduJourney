@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 import api from '../api/client';
 import { Avatar } from './ui';
+import Footer from './Footer';
 
 const NAV = [
   { section: 'mainMenu', items: [
@@ -207,6 +208,9 @@ export default function Layout() {
         <main className="print-area mx-auto max-w-7xl p-4 lg:p-8">
           <Outlet />
         </main>
+        <div className="mx-auto max-w-7xl px-4 pb-6 lg:px-8">
+          <Footer />
+        </div>
       </div>
     </div>
   );

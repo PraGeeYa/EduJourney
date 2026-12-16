@@ -9,7 +9,9 @@ import { LangProvider } from './context/LangContext';
 import '@fontsource/noto-sans-sinhala/400.css';
 import '@fontsource/noto-sans-sinhala/600.css';
 import '@fontsource/noto-sans-sinhala/700.css';
+import '@fontsource-variable/bricolage-grotesque';
 import './index.css';
+import './styles-home.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

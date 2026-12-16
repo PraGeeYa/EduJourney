@@ -4,6 +4,7 @@ import { AppProvider } from './context/AppContext';
 import Layout from './components/Layout';
 import { Spinner } from './components/ui';
 
+import Home from './pages/Home';
 import Login from './pages/Login';
 import ForgotPassword from './pages/ForgotPassword';
 import Register from './pages/Register';
@@ -30,7 +31,7 @@ import { LessonPlanView, LessonPlanBook } from './pages/LessonPlanView';
 function Protected() {
   const { teacher, loading } = useAuth();
   if (loading) return <Spinner className="h-screen" />;
-  if (!teacher) return <Navigate to="/login" replace />;
+  if (!teacher) return <Navigate to="/home" replace />;
   return (
     <AppProvider>
       <Layout />
@@ -41,6 +42,7 @@ function Protected() {
 export default function App() {
   return (
     <Routes>
+      <Route path="/home" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/register" element={<Register />} />

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import Footer from '../components/Footer';
 import toast from 'react-hot-toast';
 import { GraduationCap, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -11,12 +12,12 @@ export function AuthShell({ children }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-violet-600 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="flex items-center gap-3">
+        <Link to="/home" className="flex items-center gap-3">
           <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/15 backdrop-blur">
             <GraduationCap size={24} />
           </div>
-          <span className="text-xl font-extrabold">EduJourney</span>
-        </div>
+          <span className="font-display text-xl font-extrabold">EduJourney</span>
+        </Link>
         <div>
           <h1 className="max-w-md text-4xl font-extrabold leading-tight text-white">{t('Smart Classroom & Student Development System')}</h1>
           <p className="mt-4 max-w-md text-lg text-brand-100">{t('tagline')}</p>
@@ -33,11 +34,19 @@ export function AuthShell({ children }) {
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
         <div className="pointer-events-none absolute -bottom-32 right-20 h-80 w-80 rounded-full bg-violet-400/20" />
       </div>
-      <div className="relative flex items-center justify-center p-6">
+      <div className="relative flex min-h-screen items-center justify-center p-6 pb-28">
         <button type="button" className="btn-secondary absolute right-6 top-6 px-3 py-1.5" onClick={() => setLang(lang === 'en' ? 'si' : 'en')}>
           {lang === 'en' ? 'සිංහල' : 'English'}
         </button>
-        <div className="w-full max-w-sm">{children}</div>
+        <div className="w-full max-w-sm">
+          {children}
+          <Link to="/home" className="mt-6 block text-center text-sm text-slate-500 hover:text-brand-600">
+            {t('Back to the home page')}
+          </Link>
+        </div>
+        <div className="absolute inset-x-6 bottom-4">
+          <Footer />
+        </div>
       </div>
     </div>
   );
