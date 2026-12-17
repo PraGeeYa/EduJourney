@@ -113,7 +113,7 @@ export default function StudentForm() {
               <Camera size={16} /> {t('Choose photo')}
               <input type="file" accept="image/*" className="hidden" onChange={(e) => setPhoto(e.target.files[0])} />
             </label>
-            <p className="mt-2 text-xs text-slate-400">{t('JPG or PNG, up to 10 MB. Stored privately.')}</p>
+            <p className="mt-2 text-xs text-ink/40">{t('JPG or PNG, up to 10 MB. Stored privately.')}</p>
           </div>
         </Card>
 

@@ -55,7 +55,7 @@ export function LessonPlanBook() {
         <button className="btn-ghost" onClick={() => navigate('/lesson-plans')}>
           <ArrowLeft size={16} /> {t('All lesson plans')}
         </button>
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-ink/55">
           {t('{n} plan(s)', { n: plans.length })}{sp.get('cover') ? ` + ${t('cover')}` : ''} · {t('each prints on its own A4 page')}
         </span>
         <button className="btn-primary ml-auto" onClick={() => window.print()} disabled={!plans.length && !sp.get('cover')}>

@@ -59,7 +59,7 @@ export default function ArchivePage() {
                       </Link>
                     </td>
                     <td>{s.admission_no}</td>
-                    <td className="text-xs text-slate-500">{s.history ? s.history.replace(/Grade (\d+) \((\d+)\)/g, (m, g, y) => t('Grade {g} – {y}', { g, y })) : '-'}</td>
+                    <td className="text-xs text-ink/55">{s.history ? s.history.replace(/Grade (\d+) \((\d+)\)/g, (m, g, y) => t('Grade {g} – {y}', { g, y })) : '-'}</td>
                     <td className="text-sm">{s.archived_reason ? t(s.archived_reason) : '-'}</td>
                     <td className="whitespace-nowrap text-right">
                       <button className="btn-secondary px-3 py-1" onClick={() => restore(s)}>

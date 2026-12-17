@@ -5,16 +5,16 @@ import { useLang } from '../context/LangContext';
 
 export function PageHeader({ title, subtitle, children, icon: Icon }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex items-center gap-3">
+    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex items-center gap-4">
         {Icon && (
-          <div className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-100 text-brand-700">
-            <Icon size={22} />
+          <div className="glass grid h-14 w-14 shrink-0 place-items-center rounded-[20px] text-pen">
+            <Icon size={24} />
           </div>
         )}
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-          {subtitle && <p className="text-sm text-slate-500">{subtitle}</p>}
+        <div className="min-w-0">
+          <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight sm:text-[2rem]">{title}</h1>
+          {subtitle && <p className="mt-0.5 text-sm text-ink/60">{subtitle}</p>}
         </div>
       </div>
       {children && <div className="no-print flex flex-wrap items-center gap-2">{children}</div>}
@@ -26,8 +26,8 @@ export function Card({ title, action, children, className = '', bodyClass = 'p-5
   return (
     <div className={`card ${className}`}>
       {(title || action) && (
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-          <h3 className="font-semibold">{title}</h3>
+        <div className="flex items-center justify-between gap-3 border-b border-ink/[.07] px-5 py-4">
+          <h3 className="font-semibold text-ink">{title}</h3>
           {action}
         </div>
       )}
@@ -37,13 +37,13 @@ export function Card({ title, action, children, className = '', bodyClass = 'p-5
 }
 
 const tones = {
-  brand: 'bg-brand-50 text-brand-700',
-  green: 'bg-emerald-50 text-emerald-700',
-  red: 'bg-rose-50 text-rose-700',
-  amber: 'bg-amber-50 text-amber-700',
-  sky: 'bg-sky-50 text-sky-700',
-  slate: 'bg-slate-100 text-slate-600',
-  violet: 'bg-violet-50 text-violet-700',
+  brand: 'bg-pen/10 text-pen',
+  green: 'bg-leaf/15 text-[#1d7a50]',
+  red: 'bg-rose-500/10 text-rose-700',
+  amber: 'bg-amber-400/15 text-amber-800',
+  sky: 'bg-lagoon/15 text-[#147a99]',
+  slate: 'bg-ink/[.06] text-ink/70',
+  violet: 'bg-lotus/10 text-[#b8326f]',
 };
 
 export function StatCard({ label, value, icon: Icon, tone = 'brand', hint }) {
@@ -51,9 +51,9 @@ export function StatCard({ label, value, icon: Icon, tone = 'brand', hint }) {
     <div className="card flex items-center gap-4 p-5">
       <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${tones[tone]}`}>{Icon && <Icon size={22} />}</div>
       <div className="min-w-0">
-        <div className="text-2xl font-extrabold leading-tight text-slate-900">{value ?? '–'}</div>
-        <div className="truncate text-sm text-slate-500">{label}</div>
-        {hint && <div className="text-xs text-slate-400">{hint}</div>}
+        <div className="font-display text-[1.75rem] font-bold leading-none text-ink">{value ?? '–'}</div>
+        <div className="mt-1 truncate text-sm text-ink/60">{label}</div>
+        {hint && <div className="text-xs text-ink/45">{hint}</div>}
       </div>
     </div>
   );
@@ -65,7 +65,7 @@ export function Badge({ children, tone = 'slate' }) {
 
 export function Spinner({ className = '' }) {
   return (
-    <div className={`flex items-center justify-center py-16 text-brand-600 ${className}`}>
+    <div className={`flex items-center justify-center py-16 text-pen ${className}`}>
       <Loader2 className="animate-spin" size={28} />
     </div>
   );
@@ -74,7 +74,7 @@ export function Spinner({ className = '' }) {
 export function Empty({ text, children }) {
   const { t } = useLang();
   return (
-    <div className="flex flex-col items-center justify-center gap-2 py-14 text-center text-slate-400">
+    <div className="flex flex-col items-center justify-center gap-2 py-14 text-center text-ink/40">
       <Inbox size={36} strokeWidth={1.5} />
       <p className="text-sm">{text || t('noData')}</p>
       {children}
@@ -90,10 +90,10 @@ export function Modal({ open, onClose, title, children, wide = false }) {
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 backdrop-blur-sm sm:items-center" onMouseDown={onClose}>
-      <div className={`card my-8 w-full ${wide ? 'max-w-3xl' : 'max-w-lg'}`} onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-          <h3 className="text-lg font-bold">{title}</h3>
+    <div className="modal-backdrop fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/25 p-4 backdrop-blur-md sm:items-center" onMouseDown={onClose}>
+      <div className={`modal-panel glass my-8 w-full rounded-[28px] ${wide ? 'max-w-3xl' : 'max-w-lg'}`} onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-ink/[.07] px-6 py-4">
+          <h3 className="text-lg font-bold text-ink">{title}</h3>
           <button className="btn-ghost" onClick={onClose} aria-label="✕">
             <X size={18} />
           </button>
@@ -132,13 +132,13 @@ export function Avatar({ student, size = 40 }) {
 
 export function Tabs({ tabs, value, onChange }) {
   return (
-    <div className="no-print mb-5 flex gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1">
+    <div className="no-print glass mb-5 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full p-1.5">
       {tabs.map((t) => (
         <button
           key={t.value}
           onClick={() => onChange(t.value)}
-          className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition ${
-            value === t.value ? 'bg-white text-brand-700 shadow-card' : 'text-slate-500 hover:text-slate-800'
+          className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
+            value === t.value ? 'bg-ink text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25)]' : 'text-ink/60 hover:bg-white/70 hover:text-ink'
           }`}
         >
           {t.label}
@@ -156,7 +156,7 @@ export function Stars({ value, onChange, size = 18 }) {
           type="button"
           key={n}
           onClick={() => onChange?.(n)}
-          className={`${n <= value ? 'text-amber-400' : 'text-slate-200'} ${onChange ? 'hover:scale-110' : 'cursor-default'} transition`}
+          className={`${n <= value ? 'text-amber-400' : 'text-ink/15'} ${onChange ? 'hover:scale-110' : 'cursor-default'} transition`}
           style={{ fontSize: size }}
           aria-label={`${n} stars`}
         >
@@ -170,7 +170,7 @@ export function Stars({ value, onChange, size = 18 }) {
 export function ReadOnlyBanner() {
   const { t } = useLang();
   return (
-    <div className="no-print mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800">
+    <div className="no-print mb-4 rounded-2xl border border-amber-200/80 bg-amber-50/80 px-4 py-2.5 text-sm text-amber-900 backdrop-blur">
       {t("You are viewing a previous academic year. Changes you make here are saved to that year's records.")}
     </div>
   );

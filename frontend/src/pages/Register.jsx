@@ -10,7 +10,7 @@ import { useLang } from '../context/LangContext';
 function IconInput({ icon: Icon, right, ...props }) {
   return (
     <div className="relative">
-      <Icon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+      <Icon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
       <input className="input pl-9 pr-10" {...props} />
       {right && <div className="absolute right-2 top-1/2 -translate-y-1/2">{right}</div>}
     </div>
@@ -51,7 +51,7 @@ export default function Register() {
   };
 
   const eye = (
-    <button type="button" className="p-1 text-slate-400 hover:text-slate-600" onClick={() => setShow((s) => !s)} aria-label={t('Show password')}>
+    <button type="button" className="p-1 text-ink/40 hover:text-ink/70" onClick={() => setShow((s) => !s)} aria-label={t('Show password')}>
       {show ? <EyeOff size={16} /> : <Eye size={16} />}
     </button>
   );
@@ -59,7 +59,7 @@ export default function Register() {
   return (
     <AuthShell>
       <h2 className="text-2xl font-bold">{t('Create a teacher account')}</h2>
-      <p className="mb-6 mt-1 text-sm text-slate-500">{t('Register once, then log in to your classroom workspace.')}</p>
+      <p className="mb-6 mt-1 text-sm text-ink/55">{t('Register once, then log in to your classroom workspace.')}</p>
       <form onSubmit={submit} className="space-y-4">
         <label className="block">
           <span className="label">{t('Full name')}</span>
@@ -81,7 +81,7 @@ export default function Register() {
         </div>
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
           {rules.map((r) => (
-            <li key={r.text} className={`flex items-center gap-1 ${r.ok ? 'text-emerald-600' : 'text-slate-400'}`}>
+            <li key={r.text} className={`flex items-center gap-1 ${r.ok ? 'text-emerald-600' : 'text-ink/40'}`}>
               <Check size={13} /> {r.text}
             </li>
           ))}
@@ -89,14 +89,14 @@ export default function Register() {
         <label className="block">
           <span className="label">{t('Admin secret key')}</span>
           <IconInput icon={KeyRound} type="password" value={form.admin_key} onChange={set('admin_key')} autoComplete="off" required />
-          <span className="mt-1 block text-xs text-slate-400">
+          <span className="mt-1 block text-xs text-ink/40">
             {t('The ADMIN_SECRET_KEY from backend/.env. It stops strangers from creating accounts.')}
           </span>
         </label>
-        <button className="btn-primary w-full py-2.5" disabled={busy || !valid}>
+        <button className="btn-liquid w-full justify-center disabled:opacity-50" disabled={busy || !valid}>
           {busy ? t('Creating account…') : t('Register & log in')}
         </button>
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-center text-sm text-ink/55">
           {t('Already have an account?')}{' '}
           <Link to="/login" className="font-semibold text-brand-600 hover:underline">
             {t('login')}

@@ -29,11 +29,11 @@ function Overview({ s, analytics }) {
         {terms.length ? (
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={terms} margin={{ left: -20 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eef2f7" />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(20,33,92,.08)" />
               <XAxis dataKey="label" tick={{ fontSize: 11 }} />
               <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
               <Tooltip formatter={(v, n, p) => [v, p.payload.name]} />
-              <Line dataKey="average" stroke="#6366f1" strokeWidth={3} dot={{ r: 5 }} name={t('average')} />
+              <Line dataKey="average" stroke="#2e4bd8" strokeWidth={3} dot={{ r: 5 }} name={t('average')} />
             </LineChart>
           </ResponsiveContainer>
         ) : (
@@ -49,11 +49,11 @@ function Overview({ s, analytics }) {
                 <div key={a.year}>
                   <div className="mb-1 flex justify-between text-sm">
                     <span className="font-medium">{t('Grade {g} – {y}', { g: a.grade, y: a.year })}</span>
-                    <span className="text-slate-500">
+                    <span className="text-ink/55">
                       {t('{p}/{n} days', { p: a.present, n: a.total })} · <b className={pct < 80 ? 'text-rose-600' : 'text-emerald-600'}>{pct}%</b>
                     </span>
                   </div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-2.5 overflow-hidden rounded-full bg-ink/[.05]">
                     <div className={`h-full rounded-full ${pct < 80 ? 'bg-rose-500' : 'bg-emerald-500'}`} style={{ width: `${pct}%` }} />
                   </div>
                 </div>
@@ -72,7 +72,7 @@ function Overview({ s, analytics }) {
               const shown = f.type === 'date' ? (v ? fmtDate(v) : '') : (f.type === 'select' || f.name === 'nationality') && v ? t(v) : v;
               return (
                 <div key={f.name} className={f.full ? 'sm:col-span-2' : ''}>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t(f.label)}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-ink/40">{t(f.label)}</dt>
                   <dd className="text-sm">{shown || '-'}</dd>
                 </div>
               );
@@ -113,7 +113,7 @@ function MarksTab({ s }) {
                     <td className="text-right font-semibold">{r.absent ? <Badge tone="amber">{t('AB')}</Badge> : r.score}</td>
                   </tr>
                 ))}
-                <tr className="bg-slate-50 font-bold">
+                <tr className="bg-white/50 font-bold">
                   <td>{t('average')}</td>
                   <td className="text-right">{avg}</td>
                 </tr>
@@ -140,7 +140,7 @@ function SkillsTab({ s }) {
     columns: [
       { key: 'skill', label: 'Skill', render: (r) => <span className="font-medium">{t(r.skill)}</span> },
       { key: 'term', label: 'Term', render: (r) => `${t('Grade {g} – {y}', { g: r.grade, y: r.year })} · ${t('Term {n}', { n: r.term ?? '-' })}` },
-      { key: 'rating', label: 'Rating', render: (r) => <span className="flex items-center gap-2"><Stars value={r.rating} /> <span className="text-xs text-slate-500">{t(LEVELS[r.rating])}</span></span> },
+      { key: 'rating', label: 'Rating', render: (r) => <span className="flex items-center gap-2"><Stars value={r.rating} /> <span className="text-xs text-ink/55">{t(LEVELS[r.rating])}</span></span> },
       { key: 'comment', label: 'Comment' },
     ],
     fields: [
@@ -162,7 +162,7 @@ function SkillsTab({ s }) {
               <PolarGrid />
               <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11 }} />
               <PolarRadiusAxis domain={[0, 5]} tick={false} axisLine={false} />
-              <Radar dataKey="rating" stroke="#6366f1" fill="#6366f1" fillOpacity={0.35} />
+              <Radar dataKey="rating" stroke="#2e4bd8" fill="#2e4bd8" fillOpacity={0.35} />
             </RadarChart>
           </ResponsiveContainer>
         </Card>
@@ -221,9 +221,9 @@ function Portfolio({ s, reload }) {
             const isPdf = p.file_path.endsWith('.pdf');
             return (
               <div key={p.id} className="card group overflow-hidden">
-                <a href={fileUrl(p.file_path)} target="_blank" rel="noreferrer" className="block aspect-[4/3] bg-slate-100">
+                <a href={fileUrl(p.file_path)} target="_blank" rel="noreferrer" className="block aspect-[4/3] bg-ink/[.05]">
                   {isPdf ? (
-                    <div className="grid h-full place-items-center text-slate-400">
+                    <div className="grid h-full place-items-center text-ink/40">
                       <FileText size={40} />
                     </div>
                   ) : (
@@ -233,7 +233,7 @@ function Portfolio({ s, reload }) {
                 <div className="flex items-center gap-2 p-3">
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-semibold">{p.title}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-ink/55">
                       {t(p.category)} · {fmtDate(p.created_at?.slice(0, 10))}
                     </div>
                   </div>
@@ -315,10 +315,13 @@ export default function StudentProfile() {
       <button className="btn-ghost no-print mb-3" onClick={() => navigate(-1)}>
         <ArrowLeft size={16} /> {t('Back')}
       </button>
-      <div className="card mb-6 overflow-hidden">
-        <div className="h-24 bg-gradient-to-r from-brand-500 via-violet-500 to-fuchsia-500" />
+      <div className="card mb-6 overflow-hidden !rounded-[28px]">
+        <div className="ink-hero relative h-28 overflow-hidden">
+          <div className="ink-hero-blob ink-hero-a" />
+          <div className="ink-hero-blob ink-hero-b" />
+        </div>
         <div className="flex flex-col gap-4 px-6 pb-6 sm:flex-row sm:items-end">
-          <div className="-mt-12 rounded-full bg-white p-1">
+          <div className="relative z-10 -mt-12 w-fit rounded-full bg-white p-1 shadow-[0_10px_24px_-12px_rgba(20,33,92,.6)]">
             <Avatar student={s} size={96} />
           </div>
           <div className="flex-1">
@@ -326,7 +329,7 @@ export default function StudentProfile() {
               <h1 className="text-2xl font-bold">{s.full_name}</h1>
               {s.status !== 'active' && <Badge tone="amber">{t(s.status)}</Badge>}
             </div>
-            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink/55">
               <span className="flex items-center gap-1">
                 <IdCard size={14} /> {t('Adm.')} {s.admission_no}
               </span>
@@ -428,7 +431,7 @@ export default function StudentProfile() {
             <span className="label">{t("Teacher's comment")}</span>
             <textarea className="input min-h-[90px]" value={rep.comment} onChange={(e) => setRep({ ...rep, comment: e.target.value })} placeholder={t('e.g. Shows great improvement in Mathematics…')} />
           </label>
-          <p className="text-xs text-slate-400">{t('The PDF report card is printed in English.')}</p>
+          <p className="text-xs text-ink/40">{t('The PDF report card is printed in English.')}</p>
           <div className="flex justify-end gap-2">
             <button className="btn-secondary" onClick={() => setReportOpen(false)}>
               {t('cancel')}

@@ -30,7 +30,7 @@ export default function ForgotPassword() {
   return (
     <AuthShell>
       <h2 className="text-2xl font-bold">{t('Reset your password')}</h2>
-      <p className="mb-6 mt-1 text-sm text-slate-500">
+      <p className="mb-6 mt-1 text-sm text-ink/55">
         {t('Enter your email and the recovery key (ADMIN_SECRET_KEY in the backend .env file).')}
       </p>
       <form onSubmit={submit} className="space-y-4">
@@ -38,7 +38,7 @@ export default function ForgotPassword() {
         <input className="input" type="password" placeholder={t('Recovery key')} value={form.recovery_key} onChange={set('recovery_key')} required />
         <input className="input" type="password" placeholder={t('New password (min 8, letters + numbers)')} value={form.new_password} onChange={set('new_password')} required />
         <input className="input" type="password" placeholder={t('Confirm new password')} value={form.confirm} onChange={set('confirm')} required />
-        <button className="btn-primary w-full py-2.5" disabled={busy}>
+        <button className="btn-liquid w-full justify-center" disabled={busy}>
           {busy ? t('Saving…') : t('Set new password')}
         </button>
         <div className="text-center">

@@ -7,13 +7,13 @@ import useFetch from '../utils/useFetch';
 import { StudentSelect } from '../components/CrudPage';
 import { Avatar, Badge, Card, Empty, PageHeader, Spinner } from '../components/ui';
 
-const PALETTE = ['#6366f1', '#10b981', '#f59e0b'];
+const PALETTE = ['#2e4bd8', '#4fc8e8', '#e4579a'];
 
 function List({ items, field, tone, suffix = '' }) {
   const { t } = useApp();
-  if (!items?.length) return <p className="py-4 text-sm text-slate-400">{t('No students')}</p>;
+  if (!items?.length) return <p className="py-4 text-sm text-ink/40">{t('No students')}</p>;
   return (
-    <ul className="divide-y divide-slate-100">
+    <ul className="divide-y divide-ink/[.07]">
       {items.map((s) => (
         <li key={s.id}>
           <Link to={`/students/${s.id}`} className="flex items-center gap-3 py-2 hover:text-brand-700">
@@ -68,11 +68,11 @@ export default function Progress() {
           {terms.length ? (
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={terms} margin={{ left: -20 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eef2f7" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(20,33,92,.08)" />
                 <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Line dataKey="average" stroke="#6366f1" strokeWidth={3} dot={{ r: 5 }} />
+                <Line dataKey="average" stroke="#2e4bd8" strokeWidth={3} dot={{ r: 5 }} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
@@ -83,7 +83,7 @@ export default function Progress() {
           {subjData.length ? (
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={subjData} margin={{ left: -20 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eef2f7" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(20,33,92,.08)" />
                 <XAxis dataKey="subject" tick={{ fontSize: 10 }} interval={0} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
                 <Tooltip />
@@ -112,11 +112,11 @@ export default function Progress() {
             <div className="grid gap-6 md:grid-cols-2">
               <ResponsiveContainer width="100%" height={260}>
                 <LineChart data={st.terms.map((x) => ({ ...x, label: `${t('G{g}', { g: x.grade })} ${t('T{n}', { n: x.term })}` }))} margin={{ left: -20 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eef2f7" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(20,33,92,.08)" />
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                   <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
                   <Tooltip formatter={(v, n, x) => [v, x.payload.name]} />
-                  <Line dataKey="average" stroke="#8b5cf6" strokeWidth={3} dot={{ r: 5 }} />
+                  <Line dataKey="average" stroke="#e4579a" strokeWidth={3} dot={{ r: 5 }} />
                 </LineChart>
               </ResponsiveContainer>
               <div className="table-wrap">
@@ -153,8 +153,8 @@ export default function Progress() {
           <Card title={t('Attendance by year')} className="lg:col-span-2">
             <div className="grid gap-4 sm:grid-cols-3">
               {p.attendance.map((x) => (
-                <div key={x.year} className="rounded-2xl bg-slate-50 p-4">
-                  <div className="text-sm text-slate-500">
+                <div key={x.year} className="rounded-2xl bg-white/50 p-4">
+                  <div className="text-sm text-ink/55">
                     {t('Grade {g} – {y}', { g: x.grade, y: x.year })}
                   </div>
                   <div className="text-3xl font-extrabold">{x.percentage}%</div>

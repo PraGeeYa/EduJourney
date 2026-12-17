@@ -27,9 +27,9 @@ function Contacts() {
   if (loading) return <Spinner />;
   return (
     <Card bodyClass="">
-      <div className="flex items-center gap-2 border-b border-slate-100 p-4">
+      <div className="flex items-center gap-2 border-b border-ink/[.07] p-4">
         <div className="relative w-full max-w-sm">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
           <input className="input pl-9" placeholder={t('Search student, guardian or phone…')} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <button className="btn-secondary ml-auto" onClick={copyPhones}>
@@ -60,7 +60,7 @@ function Contacts() {
                   </td>
                   <td>
                     {s.guardian_name || '-'}
-                    {s.guardian_relation && <span className="text-xs text-slate-400"> ({t(s.guardian_relation)})</span>}
+                    {s.guardian_relation && <span className="text-xs text-ink/40"> ({t(s.guardian_relation)})</span>}
                   </td>
                   <td>
                     {s.guardian_phone ? (
@@ -72,7 +72,7 @@ function Contacts() {
                         {t('Add phone')}
                       </Link>
                     )}
-                    {s.guardian_phone2 && <div className="text-xs text-slate-500">{s.guardian_phone2}</div>}
+                    {s.guardian_phone2 && <div className="text-xs text-ink/55">{s.guardian_phone2}</div>}
                   </td>
                   <td>
                     {s.guardian_email ? (

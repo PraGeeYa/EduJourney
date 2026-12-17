@@ -32,10 +32,10 @@ function F({ no, label, hint, children }) {
   const { t, lang } = useApp();
   return (
     <label className="block">
-      <span className="mb-1 flex items-baseline gap-2 font-sinhala text-sm font-semibold text-slate-700">
+      <span className="mb-1 flex items-baseline gap-2 font-sinhala text-sm font-semibold text-ink/75">
         {no && <span className="text-brand-600">{no}.</span>}
         {label}
-        {hint && lang !== 'si' && <span className="font-sans text-xs font-normal text-slate-400">{t(hint)}</span>}
+        {hint && lang !== 'si' && <span className="font-sans text-xs font-normal text-ink/40">{t(hint)}</span>}
       </span>
       {children}
     </label>
@@ -52,13 +52,13 @@ function ActivityList({ label, hint, items, onChange }) {
   const set = (i, v) => onChange(list.map((x, j) => (j === i ? v : x)));
   return (
     <div>
-      <div className="mb-2 flex items-baseline gap-2 font-sinhala text-sm font-semibold text-slate-700">
-        • {label} {lang !== 'si' && <span className="font-sans text-xs font-normal text-slate-400">{hint}</span>}
+      <div className="mb-2 flex items-baseline gap-2 font-sinhala text-sm font-semibold text-ink/75">
+        • {label} {lang !== 'si' && <span className="font-sans text-xs font-normal text-ink/40">{hint}</span>}
       </div>
       <div className="space-y-2 pl-3">
         {list.map((v, i) => (
           <div key={i} className="flex items-start gap-2">
-            <span className="w-5 pt-2 text-sm font-semibold text-slate-500">{LETTERS[i]}.</span>
+            <span className="w-5 pt-2 text-sm font-semibold text-ink/55">{LETTERS[i]}.</span>
             <Text value={v} onChange={(x) => set(i, x)} rows={1} />
             <button type="button" className="btn-ghost mt-1 px-1.5" onClick={() => onChange(list.filter((_, j) => j !== i))} disabled={list.length === 1} title={t('Remove')}>
               <X size={15} />
@@ -214,14 +214,14 @@ export default function LessonPlanForm() {
             </div>
           </Card>
 
-          <Card title={<span className="font-sinhala">✲ {L.annex} {lang !== 'si' && <span className="font-sans text-xs font-normal text-slate-400">Annex</span>}</span>}>
+          <Card title={<span className="font-sinhala">✲ {L.annex} {lang !== 'si' && <span className="font-sans text-xs font-normal text-ink/40">Annex</span>}</span>}>
             <Text value={plan.annex} onChange={set('annex')} rows={4} placeholder={`${lang === 'si' ? 'උදා:' : 'e.g.'} (13) පාඩම – සිංහල කියවීම් පොත ...`} />
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <label className="btn-secondary cursor-pointer">
                 <ImagePlus size={16} /> {plan.annex_image || annexFile ? t('Change picture') : t('Add picture / worksheet')}
                 <input type="file" accept="image/*" className="hidden" onChange={(e) => setAnnexFile(e.target.files[0])} />
               </label>
-              {annexFile && <span className="text-sm text-slate-500">{annexFile.name}</span>}
+              {annexFile && <span className="text-sm text-ink/55">{annexFile.name}</span>}
               {plan.annex_image && !annexFile && (
                 <>
                   <img src={fileUrl(plan.annex_image)} alt="" className="h-16 rounded-lg border object-cover" />
@@ -250,7 +250,7 @@ export default function LessonPlanForm() {
 
         {preview && (
           <div className="hidden xl:block">
-            <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl bg-slate-200/60 p-4">
+            <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl bg-ink/[.06] p-4">
               <div className="origin-top scale-[.82]">
                 <PlanSheet plan={previewPlan} />
               </div>

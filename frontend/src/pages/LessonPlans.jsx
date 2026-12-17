@@ -48,7 +48,7 @@ function BookDialog({ open, onClose, subjects }) {
         <input type="checkbox" checked={f.cover} onChange={set('cover')} className="accent-brand-600" /> {t('Include the cover page')}
       </label>
       {f.cover && (
-        <div className="mt-3 grid gap-4 rounded-xl bg-slate-50 p-4 sm:grid-cols-2">
+        <div className="mt-3 grid gap-4 rounded-xl bg-white/50 p-4 sm:grid-cols-2">
           <Field label={t('Year on cover')}><input className="input" value={f.year} onChange={set('year')} /></Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label={t('grade')}><input className="input" value={f.grade} onChange={set('grade')} /></Field>
@@ -110,9 +110,9 @@ export default function LessonPlans() {
       </PageHeader>
 
       <Card bodyClass="">
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 p-4">
+        <div className="flex flex-wrap items-center gap-2 border-b border-ink/[.07] p-4">
           <div className="relative w-full max-w-xs">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
             <input className="input pl-9 font-sinhala" placeholder={t('Search unit, competency…')} value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
           <select className="input w-auto font-sinhala" value={subject} onChange={(e) => setSubject(e.target.value)}>
@@ -123,7 +123,7 @@ export default function LessonPlans() {
           {(subject || month) && (
             <button className="btn-ghost text-xs" onClick={() => { setSubject(''); setMonth(''); }}>{t('Clear')}</button>
           )}
-          <span className="ml-auto text-sm text-slate-500">{t('{n} plan(s)', { n: list.length })}</span>
+          <span className="ml-auto text-sm text-ink/55">{t('{n} plan(s)', { n: list.length })}</span>
         </div>
 
         {loading ? (
@@ -135,9 +135,9 @@ export default function LessonPlans() {
             )}
           </Empty>
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-ink/[.07]">
             {list.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-4 px-4 py-3 hover:bg-slate-50/60">
+              <li key={p.id} className="flex flex-wrap items-center gap-4 px-4 py-3 hover:bg-white/60">
                 <Link to={`/lesson-plans/${p.id}`} className="flex min-w-0 flex-1 items-center gap-4">
                   <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-50 text-center text-brand-700">
                     <div>
@@ -151,7 +151,7 @@ export default function LessonPlans() {
                       <span className="truncate font-semibold">{p.unit || '—'}</span>
                       {p.status === 'draft' && <Badge tone="amber">{t('Draft')}</Badge>}
                     </div>
-                    <div className="mt-0.5 line-clamp-1 text-sm text-slate-500">{p.learning_outcome || p.competency || ''}</div>
+                    <div className="mt-0.5 line-clamp-1 text-sm text-ink/55">{p.learning_outcome || p.competency || ''}</div>
                   </div>
                 </Link>
                 <div className="flex items-center gap-1">

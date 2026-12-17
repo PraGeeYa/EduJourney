@@ -13,8 +13,8 @@ export default function Footer({ variant = 'app' }) {
   const year = new Date().getFullYear();
   const glass = variant === 'glass';
   return (
-    <footer className={`no-print ${glass ? 'text-ink/70' : 'text-slate-500'} text-sm`}>
-      <div className={`flex flex-col items-center justify-between gap-3 sm:flex-row ${glass ? '' : 'border-t border-slate-200 pt-5'}`}>
+    <footer className={`no-print ${glass ? 'text-ink/70' : 'text-ink/55'} text-sm`}>
+      <div className={`flex flex-col items-center justify-between gap-3 sm:flex-row ${glass ? '' : 'border-t border-ink/10 pt-5'}`}>
         <p>© {year} EduJourney</p>
         <p className="flex items-center gap-1.5">
           {t('Designed & developed by')}{' '}

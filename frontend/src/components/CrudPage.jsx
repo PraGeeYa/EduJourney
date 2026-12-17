@@ -122,10 +122,10 @@ export default function CrudPage({ title, subtitle, icon, endpoint, columns, fie
   const table = (
     <>
       {(searchable || filters.length > 0 || embedded) && (
-        <div className="no-print flex flex-wrap items-center gap-2 border-b border-slate-100 p-4">
+        <div className="no-print flex flex-wrap items-center gap-2 border-b border-ink/[.07] p-4">
           {searchable && (
             <div className="relative w-full max-w-xs">
-              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
               <input className="input pl-9" placeholder={t('search') + '…'} value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
           )}

@@ -53,9 +53,9 @@ export default function Exams() {
         <div className="grid gap-6 lg:grid-cols-3">
           {[1, 2, 3].map((term) => (
             <div key={term}>
-              <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-400">{t('Term {n}', { n: term })}</h3>
+              <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/40">{t('Term {n}', { n: term })}</h3>
               <div className="space-y-3">
-                {data.filter((e) => e.term === term).length === 0 && <div className="rounded-2xl border-2 border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">{t('No exams')}</div>}
+                {data.filter((e) => e.term === term).length === 0 && <div className="rounded-2xl border-2 border-dashed border-ink/10 p-6 text-center text-sm text-ink/40">{t('No exams')}</div>}
                 {data
                   .filter((e) => e.term === term)
                   .map((ex) => {
@@ -65,7 +65,7 @@ export default function Exams() {
                         <div className="flex items-start gap-2">
                           <Link to={`/exams/${ex.id}`} className="min-w-0 flex-1">
                             <div className="font-semibold group-hover:text-brand-700">{ex.name}</div>
-                            <div className="text-xs text-slate-500">
+                            <div className="text-xs text-ink/55">
                               {fmtDate(ex.exam_date)} · {t('out of {n}', { n: ex.max_marks })}
                             </div>
                           </Link>
@@ -77,7 +77,7 @@ export default function Exams() {
                           </button>
                         </div>
                         <div className="mt-3 flex items-center gap-3">
-                          <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                          <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink/[.05]">
                             <div className={`h-full rounded-full ${pct === 100 ? 'bg-emerald-500' : 'bg-brand-500'}`} style={{ width: `${pct}%` }} />
                           </div>
                           <Badge tone={pct === 100 ? 'green' : 'amber'}>

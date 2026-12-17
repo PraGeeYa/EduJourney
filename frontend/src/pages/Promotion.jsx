@@ -56,13 +56,13 @@ export default function Promotion() {
 
       <div className="mb-6 grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
         <Card>
-          <div className="text-xs font-bold uppercase text-slate-400">{t('From (current)')}</div>
+          <div className="text-xs font-bold uppercase text-ink/40">{t('From (current)')}</div>
           <div className="text-2xl font-extrabold">{t('Grade {g}', { g: current.grade })}</div>
-          <div className="text-slate-500">{current.year}</div>
+          <div className="text-ink/55">{current.year}</div>
         </Card>
         <ArrowRight className="mx-auto text-brand-500" size={32} />
         <Card>
-          <div className="text-xs font-bold uppercase text-slate-400">{t('To')}</div>
+          <div className="text-xs font-bold uppercase text-ink/40">{t('To')}</div>
           <div className="mt-1 grid grid-cols-2 gap-3">
             <label>
               <span className="label">{t('grade')}</span>
@@ -107,7 +107,7 @@ export default function Promotion() {
         ) : (
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {students.map((s) => (
-              <label key={s.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${selected.includes(s.id) ? 'border-brand-300 bg-brand-50' : 'border-slate-200'}`}>
+              <label key={s.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${selected.includes(s.id) ? 'border-brand-300 bg-brand-50' : 'border-ink/10'}`}>
                 <input type="checkbox" checked={selected.includes(s.id)} onChange={() => toggle(s.id)} className="h-4 w-4 accent-brand-600" />
                 <Avatar student={s} size={30} />
                 <span className="truncate text-sm font-medium">{s.full_name}</span>
@@ -115,7 +115,7 @@ export default function Promotion() {
             ))}
           </div>
         )}
-        <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-4">
+        <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-ink/[.07] pt-4">
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={archiveOthers} onChange={(e) => setArchiveOthers(e.target.checked)} className="accent-brand-600" />
             {t('Archive students who are not selected')}

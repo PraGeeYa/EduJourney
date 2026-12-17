@@ -129,7 +129,7 @@ export default function SettingsPage() {
               { v: 'en', l: 'English' },
               { v: 'si', l: 'සිංහල' },
             ].map((o) => (
-              <button key={o.v} onClick={() => setLang(o.v)} className={`rounded-xl border-2 p-4 text-lg font-bold ${lang === o.v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-200 text-slate-500'}`}>
+              <button key={o.v} onClick={() => setLang(o.v)} className={`rounded-xl border-2 p-4 text-lg font-bold ${lang === o.v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink/10 text-ink/55'}`}>
                 {o.l}
               </button>
             ))}

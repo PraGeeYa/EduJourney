@@ -17,7 +17,7 @@ function ReportCard({ icon: Icon, title, desc, tone, children }) {
         </div>
         <div className="flex-1">
           <h3 className="font-bold">{t(title)}</h3>
-          <p className="mb-4 text-sm text-slate-500">{t(desc)}</p>
+          <p className="mb-4 text-sm text-ink/55">{t(desc)}</p>
           {children}
         </div>
       </div>

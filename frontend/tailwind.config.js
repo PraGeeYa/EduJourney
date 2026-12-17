@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '"Noto Sans Sinhala"', 'system-ui', 'sans-serif'],
+        sans: ['"Bricolage Grotesque Variable"', '"Noto Sans Sinhala"', 'system-ui', 'sans-serif'],
         display: ['"Bricolage Grotesque Variable"', '"Noto Sans Sinhala"', 'sans-serif'],
         sinhala: ['"Noto Sans Sinhala"', '"Iskoola Pota"', 'system-ui', 'sans-serif'],
       },
@@ -16,8 +16,8 @@ export default {
         leaf: '#2faf74',
         paper: '#f6f8ff',
         brand: {
-          50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8',
-          500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81',
+          50: '#eff3ff', 100: '#dfe6ff', 200: '#c3cffd', 300: '#9db0fa', 400: '#6f88f2',
+          500: '#4a66e6', 600: '#2e4bd8', 700: '#2539b0', 800: '#1f2f8c', 900: '#14215c',
         },
       },
       boxShadow: { card: '0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06)' },

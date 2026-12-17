@@ -3,33 +3,56 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-slate-50 text-slate-800 antialiased; }
-  h1, h2, h3 { @apply text-slate-900; }
+  body { @apply bg-paper text-ink antialiased; }
+  h1, h2, h3 { @apply text-ink; }
+  ::selection { background: rgba(46, 75, 216, .18); }
 }
 
+/* Shared building blocks – liquid glass look used by every page */
 @layer components {
-  .card { @apply bg-white rounded-2xl border border-slate-200/70 shadow-card; }
+  .card {
+    @apply relative rounded-[22px] border border-white/80;
+    background: linear-gradient(155deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .58));
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 18px 44px -30px rgba(20, 33, 92, .45);
+  }
   .input {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800
-           placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100
-           disabled:bg-slate-100;
+    @apply w-full rounded-xl border border-ink/10 px-3.5 py-2.5 text-sm text-ink transition
+           placeholder:text-ink/35 focus:border-pen/60 focus:outline-none focus:ring-4 focus:ring-pen/15
+           disabled:bg-ink/5;
+    background: rgba(255, 255, 255, .78);
+    box-shadow: inset 0 1px 2px rgba(20, 33, 92, .06);
   }
-  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .input:focus { background: #fff; }
+  .label { @apply mb-1.5 block text-[13px] font-semibold text-ink/60; }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold
-           transition focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold
+           transition duration-200 focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-200; }
-  .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:ring-slate-100; }
-  .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-200; }
-  .btn-ghost { @apply btn px-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus:ring-slate-100; }
+  .btn-primary {
+    @apply btn text-white focus-visible:ring-pen/30;
+    background: linear-gradient(135deg, var(--pen), var(--ink));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 22px -12px rgba(46, 75, 216, .9);
+  }
+  .btn-primary:not(:disabled):hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 28px -12px rgba(46, 75, 216, 1); }
+  .btn-secondary {
+    @apply btn border border-white text-ink hover:bg-white focus-visible:ring-pen/20;
+    background: rgba(255, 255, 255, .6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 #fff, 0 4px 14px -8px rgba(20, 33, 92, .35);
+  }
+  .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-200; }
+  .btn-ghost { @apply btn px-2 text-ink/50 hover:bg-white/70 hover:text-ink focus-visible:ring-pen/20; }
   .table-wrap { @apply overflow-x-auto; }
   .tbl { @apply w-full text-sm; }
-  .tbl th { @apply whitespace-nowrap border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
-  .tbl td { @apply border-b border-slate-100 px-4 py-3 align-middle; }
-  .tbl tbody tr:hover { @apply bg-slate-50/60; }
+  .tbl th { @apply whitespace-nowrap border-b border-ink/10 bg-white/40 px-4 py-3 text-left text-[13px] font-semibold text-ink/55; }
+  .tbl td { @apply border-b border-ink/[.06] px-4 py-3 align-middle; }
+  .tbl tbody tr { @apply transition-colors; }
+  .tbl tbody tr:hover { @apply bg-white/60; }
   .mark-input {
-    @apply w-16 rounded-lg border border-slate-200 px-2 py-1 text-center text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
+    @apply w-16 rounded-lg border border-ink/10 bg-white/80 px-2 py-1 text-center text-sm focus:border-pen focus:outline-none focus:ring-2 focus:ring-pen/20;
   }
 }
 
@@ -41,7 +64,8 @@
   @page { size: A4; margin: 0; }
   .no-print { display: none !important; }
   body { background: white; }
-  .card { box-shadow: none; border: none; }
+  .card { box-shadow: none; border: none; background: white; backdrop-filter: none; }
+  .liquid, .liquid-calm, .grain { display: none !important; }
   .print-area { padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .app-shell { padding-left: 0 !important; }
   .lp-sheet { box-shadow: none; border-radius: 0; width: 210mm; height: 297mm; overflow: hidden; margin: 0 !important; break-after: page; }

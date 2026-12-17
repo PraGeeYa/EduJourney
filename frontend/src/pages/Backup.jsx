@@ -53,11 +53,11 @@ export default function Backup() {
             <ShieldCheck size={24} />
           </div>
           <h3 className="text-lg font-bold">{t('Download a backup')}</h3>
-          <p className="mb-4 mt-1 text-sm text-slate-500">
+          <p className="mb-4 mt-1 text-sm text-ink/55">
             {t('Saves all students, marks, attendance, lesson plans, notes and settings in one file. Do this every week and keep a copy on a USB drive or Google Drive.')}
           </p>
-          <p className="mb-4 text-xs text-slate-400">{t('Last backup from this browser')}: {last ? fmtDateTime(last) : t('never')}</p>
-          <p className="mb-4 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
+          <p className="mb-4 text-xs text-ink/40">{t('Last backup from this browser')}: {last ? fmtDateTime(last) : t('never')}</p>
+          <p className="mb-4 rounded-lg bg-white/50 p-3 text-xs text-ink/55">
             {t('Photos and portfolio files are stored in the backend/uploads folder. Copy that folder too when you back up.')}
           </p>
           <button className="btn-primary" onClick={backup}>
@@ -70,7 +70,7 @@ export default function Backup() {
             <AlertTriangle size={24} />
           </div>
           <h3 className="text-lg font-bold">{t('Restore from a backup')}</h3>
-          <p className="mb-4 mt-1 text-sm text-slate-500">
+          <p className="mb-4 mt-1 text-sm text-ink/55">
             <b className="text-rose-600">{t('This replaces ALL current data')}</b> {t('with the data in the backup file. Download a fresh backup first if you are unsure.')}
           </p>
           <input type="file" accept=".json" className="input mb-3" onChange={(e) => setFile(e.target.files[0])} />

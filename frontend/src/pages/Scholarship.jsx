@@ -100,11 +100,11 @@ function ProgressView({ cutoff }) {
       <Card title={t('Class average per practice paper (out of 200)')}>
         <ResponsiveContainer width="100%" height={260}>
           <LineChart data={chart} margin={{ left: -10 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#eef2f7" />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(20,33,92,.08)" />
             <XAxis dataKey="name" tick={{ fontSize: 11 }} />
             <YAxis domain={[0, 200]} tick={{ fontSize: 11 }} />
             <Tooltip />
-            <Line dataKey="average" stroke="#6366f1" strokeWidth={3} dot={{ r: 5 }} name={t('average')} />
+            <Line dataKey="average" stroke="#2e4bd8" strokeWidth={3} dot={{ r: 5 }} name={t('average')} />
             <Line dataKey="above" stroke="#10b981" strokeWidth={2} name={t('Students ≥ {n}', { n: cutoff })} yAxisId={0} />
           </LineChart>
         </ResponsiveContainer>
@@ -176,7 +176,7 @@ export default function Scholarship() {
   return (
     <>
       <PageHeader title={t('scholarship')} subtitle={t('Grade 5 practice examinations – Paper I and Paper II')} icon={GraduationCap}>
-        <label className="flex items-center gap-2 text-sm text-slate-600">
+        <label className="flex items-center gap-2 text-sm text-ink/65">
           {t('Target / cut-off')}
           <input
             className="input w-20 py-1.5"
@@ -210,10 +210,10 @@ export default function Scholarship() {
         <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
           <Card bodyClass="p-2" className="h-fit">
             {papers.map((p) => (
-              <div key={p.id} className={`group flex items-center rounded-xl ${sel?.id === p.id ? 'bg-brand-50 text-brand-700' : 'hover:bg-slate-50'}`}>
+              <div key={p.id} className={`group flex items-center rounded-xl ${sel?.id === p.id ? 'bg-brand-50 text-brand-700' : 'hover:bg-white/60'}`}>
                 <button className="flex-1 p-3 text-left" onClick={() => setSel(p)}>
                   <div className="text-sm font-semibold">{p.title}</div>
-                  <div className="text-xs text-slate-500">{fmtDate(p.paper_date)}</div>
+                  <div className="text-xs text-ink/55">{fmtDate(p.paper_date)}</div>
                 </button>
                 <button className="btn-ghost opacity-0 group-hover:opacity-100" onClick={() => remove(p)}>
                   <Trash2 size={14} />

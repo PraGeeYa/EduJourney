@@ -29,7 +29,7 @@ export function ImportStudents({ open, onClose, onDone }) {
   };
   return (
     <Modal open={open} onClose={onClose} title={t('Import students from Excel')}>
-      <ol className="mb-4 list-decimal space-y-1 pl-5 text-sm text-slate-600">
+      <ol className="mb-4 list-decimal space-y-1 pl-5 text-sm text-ink/65">
         <li>{t('Download the template and fill one student per row.')}</li>
         <li>{t('admission_no and full_name are required. Dates as YYYY-MM-DD.')}</li>
         <li>{t('Upload the file. Existing admission numbers are skipped.')}</li>
@@ -85,16 +85,16 @@ export default function Students() {
       </PageHeader>
 
       <Card bodyClass="">
-        <div className="flex items-center gap-2 border-b border-slate-100 p-4">
+        <div className="flex items-center gap-2 border-b border-ink/[.07] p-4">
           <div className="relative w-full max-w-sm">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
             <input className="input pl-9" placeholder={t('Filter by name or admission no…')} value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
-          <div className="ml-auto flex rounded-xl bg-slate-100 p-1">
-            <button className={`rounded-lg p-1.5 ${view === 'grid' ? 'bg-white shadow-card' : 'text-slate-400'}`} onClick={() => setV('grid')} title={t('Cards')}>
+          <div className="ml-auto flex rounded-xl bg-ink/[.05] p-1">
+            <button className={`rounded-lg p-1.5 ${view === 'grid' ? 'bg-white shadow-card' : 'text-ink/40'}`} onClick={() => setV('grid')} title={t('Cards')}>
               <LayoutGrid size={16} />
             </button>
-            <button className={`rounded-lg p-1.5 ${view === 'list' ? 'bg-white shadow-card' : 'text-slate-400'}`} onClick={() => setV('list')} title={t('Table')}>
+            <button className={`rounded-lg p-1.5 ${view === 'list' ? 'bg-white shadow-card' : 'text-ink/40'}`} onClick={() => setV('list')} title={t('Table')}>
               <List size={16} />
             </button>
           </div>
@@ -113,11 +113,11 @@ export default function Students() {
         ) : view === 'grid' ? (
           <div className="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {list.map((s) => (
-              <Link key={s.id} to={`/students/${s.id}`} className="group flex items-center gap-3 rounded-2xl border border-slate-200 p-4 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md">
+              <Link key={s.id} to={`/students/${s.id}`} className="group flex items-center gap-3 rounded-2xl border border-ink/10 p-4 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md">
                 <Avatar student={s} size={48} />
                 <div className="min-w-0">
                   <div className="truncate font-semibold group-hover:text-brand-700">{s.full_name}</div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-ink/55">
                     {t('No.')} {s.index_no ?? '-'} · {t('Adm.')} {s.admission_no}
                   </div>
                   <div className="mt-1">

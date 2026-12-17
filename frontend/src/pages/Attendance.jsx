@@ -75,7 +75,7 @@ function DailyRegister() {
         <button className="btn-secondary px-2" onClick={() => setDate(shift(date, 1))} disabled={date >= today()}>
           <ChevronRight size={16} />
         </button>
-        <span className="text-sm font-semibold text-slate-600">{fmtDayLong(date)}</span>
+        <span className="text-sm font-semibold text-ink/65">{fmtDayLong(date)}</span>
         {marked && !dirty && <Badge tone="green">{t('Saved')}</Badge>}
         {weekend && <Badge tone="amber">{t('Weekend')}</Badge>}
         <div className="ml-auto flex gap-2">
@@ -92,7 +92,7 @@ function DailyRegister() {
         <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {STATUSES.map((s) => (
             <div key={s.value} className="card flex items-center justify-between px-4 py-3">
-              <span className="text-sm text-slate-500">{t(s.name)}</span>
+              <span className="text-sm text-ink/55">{t(s.name)}</span>
               <span className="text-xl font-bold">{count(s.value)}</span>
             </div>
           ))}
@@ -105,10 +105,10 @@ function DailyRegister() {
         ) : !rows.length ? (
           <Empty text={t('No students in this year')} />
         ) : (
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-ink/[.07]">
             {rows.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
-                <span className="w-6 text-xs text-slate-400">{r.index_no}</span>
+                <span className="w-6 text-xs text-ink/40">{r.index_no}</span>
                 <Avatar student={r} size={34} />
                 <span className="min-w-[160px] flex-1 font-medium">{r.full_name}</span>
                 <div className="flex gap-1.5">
@@ -117,7 +117,7 @@ function DailyRegister() {
                       key={s.value}
                       onClick={() => set(r.id, s.value)}
                       title={t(s.name)}
-                      className={`h-9 w-9 rounded-xl border text-sm font-bold transition ${r.status === s.value ? s.on : 'border-slate-200 text-slate-400 hover:border-slate-300 hover:text-slate-600'}`}
+                      className={`h-9 w-9 rounded-xl border text-sm font-bold transition ${r.status === s.value ? s.on : 'border-ink/10 text-ink/40 hover:border-ink/15 hover:text-ink/70'}`}
                     >
                       {t(s.label)}
                     </button>
@@ -204,7 +204,7 @@ function Summary() {
                           '-'
                         ) : (
                           <div className="flex items-center gap-2">
-                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink/[.05]">
                               <div className={`h-full ${s.percentage < 80 ? 'bg-rose-500' : 'bg-emerald-500'}`} style={{ width: `${s.percentage}%` }} />
                             </div>
                             <span className="w-10 text-right text-xs font-semibold">{s.percentage}%</span>

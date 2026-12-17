@@ -1,45 +1,11 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap, NotebookText, ClipboardList, CalendarCheck, FileText, TrendingUp, Contact, ShieldCheck, DatabaseBackup, Lock, LayoutDashboard } from 'lucide-react';
+import { NotebookText, ClipboardList, CalendarCheck, FileText, TrendingUp, Contact, ShieldCheck, DatabaseBackup, Lock, LayoutDashboard } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 import { useAuth } from '../context/AuthContext';
 import Footer from '../components/Footer';
+import LiquidBackground from '../components/LiquidBackground';
+import SiteHeader from '../components/SiteHeader';
 import { L } from '../components/LessonPlanSheet';
-
-// Moves the specular light on glass surfaces and the liquid in buttons toward the pointer
-function useGlassLight() {
-  useEffect(() => {
-    const onMove = (e) => {
-      const el = e.target.closest?.('.glass, .btn-liquid');
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-      el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-  }, []);
-}
-
-function Liquid() {
-  return (
-    <>
-      <svg width="0" height="0" className="absolute" aria-hidden="true">
-        <filter id="goo">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="b" />
-          <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" />
-        </filter>
-      </svg>
-      <div className="liquid" aria-hidden="true">
-        <div className="blob blob-pen" />
-        <div className="blob blob-lotus" />
-        <div className="blob blob-lagoon" />
-        <div className="blob blob-leaf" />
-      </div>
-      <div className="grain" aria-hidden="true" />
-    </>
-  );
-}
 
 // A glass copy of the real lesson-plan page, written in "ballpoint" blue
 function GlassLessonPage() {
@@ -89,7 +55,6 @@ function GlassLessonPage() {
 export default function Home() {
   const { t, lang, setLang } = useLang();
   const { teacher } = useAuth();
-  useGlassLight();
 
   const journey = [
     { grade: 3, title: t('Meet the class'), body: t('Register every child with their full details, take the first attendance and enter the first term marks.') },
@@ -99,38 +64,9 @@ export default function Home() {
 
   return (
     <div className="home" lang={lang}>
-      <Liquid />
+      <LiquidBackground />
 
-      {/* Navigation */}
-      <header className="sticky top-0 z-30 px-4 pt-4 sm:px-8">
-        <nav className="glass mx-auto flex max-w-6xl items-center gap-3 rounded-full py-2 pl-3 pr-2">
-          <Link to="/home" className="flex items-center gap-2.5 rounded-full pr-2">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white">
-              <GraduationCap size={20} />
-            </span>
-            <span className="font-display text-xl font-extrabold tracking-tight">EduJourney</span>
-          </Link>
-          <div className="ml-6 hidden gap-1 text-[15px] font-semibold md:flex">
-            <a href="#journey" className="rounded-full px-3 py-2 hover:bg-white/50">{t('The journey')}</a>
-            <a href="#features" className="rounded-full px-3 py-2 hover:bg-white/50">{t('Features')}</a>
-            <a href="#privacy" className="rounded-full px-3 py-2 hover:bg-white/50">{t('Privacy')}</a>
-          </div>
-          <div className="ml-auto flex items-center gap-2">
-            <button onClick={() => setLang(lang === 'en' ? 'si' : 'en')} className="glass-chip rounded-full px-3 py-2 text-sm font-bold">
-              {lang === 'en' ? 'සිං' : 'EN'}
-            </button>
-            {teacher ? (
-              <Link to="/" className="btn-liquid !py-2.5 text-sm">
-                <LayoutDashboard size={16} /> {t('Open my classroom')}
-              </Link>
-            ) : (
-              <Link to="/login" className="btn-liquid !py-2.5 text-sm">
-                {t('login')}
-              </Link>
-            )}
-          </div>
-        </nav>
-      </header>
+      <SiteHeader sections />
 
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pt-24">

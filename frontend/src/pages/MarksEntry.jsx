@@ -138,17 +138,17 @@ export default function MarksEntry() {
       </PageHeader>
 
       <div className="no-print mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-slate-500">{t('Subjects')}:</span>
+        <span className="text-ink/55">{t('Subjects')}:</span>
         {sheet.subjects.map((sub) => (
           <button
             key={sub}
             onClick={() => setSubjectsShown((cur) => (cur.includes(sub) ? cur.filter((x) => x !== sub) : sheet.subjects.filter((x) => cur.includes(x) || x === sub)))}
-            className={`rounded-full border px-3 py-1 text-xs font-semibold ${subjects.includes(sub) ? 'border-brand-200 bg-brand-50 text-brand-700' : 'border-slate-200 text-slate-400'}`}
+            className={`rounded-full border px-3 py-1 text-xs font-semibold ${subjects.includes(sub) ? 'border-brand-200 bg-brand-50 text-brand-700' : 'border-ink/10 text-ink/40'}`}
           >
             {t(sub)}
           </button>
         ))}
-        <span className="ml-auto text-xs text-slate-400">{t('Tip: use arrow keys / Enter to move. Type AB for absent.')}</span>
+        <span className="ml-auto text-xs text-ink/40">{t('Tip: use arrow keys / Enter to move. Type AB for absent.')}</span>
       </div>
 
       <Card bodyClass="">
@@ -156,7 +156,7 @@ export default function MarksEntry() {
           <table className="tbl">
             <thead>
               <tr>
-                <th className="sticky left-0 z-10 bg-slate-50">{t('Student')}</th>
+                <th className="sticky left-0 z-10 bg-[#f1f4fd]">{t('Student')}</th>
                 {subjects.map((s) => (
                   <th key={s} className="text-center">
                     {t(s)}
@@ -174,7 +174,7 @@ export default function MarksEntry() {
                   <tr key={s.id}>
                     <td className="sticky left-0 z-10 bg-white">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 text-xs text-slate-400">{s.index_no}</span>
+                        <span className="w-6 text-xs text-ink/40">{s.index_no}</span>
                         <Avatar student={s} size={28} />
                         <span className="whitespace-nowrap font-medium">{s.full_name}</span>
                       </div>
@@ -204,8 +204,8 @@ export default function MarksEntry() {
               })}
             </tbody>
             <tfoot>
-              <tr className="bg-slate-50 text-xs font-semibold text-slate-500">
-                <td className="sticky left-0 bg-slate-50 px-4 py-3">{t('Subject average / highest')}</td>
+              <tr className="bg-white/50 text-xs font-semibold text-ink/55">
+                <td className="sticky left-0 bg-[#f1f4fd] px-4 py-3">{t('Subject average / highest')}</td>
                 {subjects.map((sub) => {
                   const x = sheet.subjectStats.find((y) => y.subject === sub);
                   return (
@@ -222,7 +222,7 @@ export default function MarksEntry() {
       </Card>
 
       <Modal open={importOpen} onClose={() => setImportOpen(false)} title={t('Import marks from Excel')}>
-        <p className="mb-4 text-sm text-slate-600">
+        <p className="mb-4 text-sm text-ink/65">
           {t("Click Excel to download this exam's sheet, fill in the marks (keep the Admission No column and subject headings), then upload it here. Type AB for absent.")}
         </p>
         <input type="file" accept=".xlsx" className="input" onChange={(e) => setFile(e.target.files[0])} />

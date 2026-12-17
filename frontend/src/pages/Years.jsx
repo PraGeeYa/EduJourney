@@ -52,20 +52,20 @@ export default function Years() {
           <Card key={y.id} className={y.is_current ? 'ring-2 ring-brand-500' : ''}>
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">{t('Year {n}', { n: i + 1 })}</div>
-                <div className="mt-1 text-3xl font-extrabold text-slate-900">{t('Grade {g}', { g: y.grade })}</div>
-                <div className="text-slate-500">
+                <div className="text-xs font-bold uppercase tracking-wider text-ink/40">{t('Year {n}', { n: i + 1 })}</div>
+                <div className="mt-1 text-3xl font-extrabold text-ink">{t('Grade {g}', { g: y.grade })}</div>
+                <div className="text-ink/55">
                   {t('Academic year {y} · Class {c}', { y: y.year, c: y.class_name })}
                 </div>
               </div>
               {y.is_current && <Badge tone="brand">{t('current')}</Badge>}
             </div>
-            <div className="mt-4 flex items-center gap-2 text-sm text-slate-600">
+            <div className="mt-4 flex items-center gap-2 text-sm text-ink/65">
               <Users size={16} /> {t('{n} students', { n: y.student_count })}
             </div>
             <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="rounded-lg bg-slate-50 py-2 font-semibold text-slate-500">
+                <div key={n} className="rounded-lg bg-white/50 py-2 font-semibold text-ink/55">
                   {t('Term {n}', { n })}
                 </div>
               ))}
@@ -88,7 +88,7 @@ export default function Years() {
           </Card>
         ))}
       </div>
-      <p className="mt-6 text-sm text-slate-500">
+      <p className="mt-6 text-sm text-ink/55">
         {t('To move the class to the next grade (keeping all previous records), use Grade Promotion. Use the year selector at the top of every page to look at earlier years.')}
       </p>
 
